@@ -1,9 +1,25 @@
 const startButton = document.querySelector("#startButton");
-const hint = document.querySelector("#hint");
+const welcomeScreen = document.querySelector("#welcomeScreen");
+const gameMenu = document.querySelector("#gameMenu");
+const featureGrid = document.querySelector("#featureGrid");
+const footer = document.querySelector("#footer");
+const menuMessage = document.querySelector("#menuMessage");
 
 startButton.addEventListener("click", () => {
-  hint.textContent = "Игровой мир ещё создаётся. Следующий этап — выбор жанра и разработка игрового процесса.";
-  startButton.textContent = "Скоро";
-  startButton.disabled = true;
-  startButton.setAttribute("aria-disabled", "true");
+  welcomeScreen.classList.add("hidden");
+  featureGrid.classList.add("hidden");
+  footer.classList.add("hidden");
+  gameMenu.classList.remove("hidden");
+});
+
+document.querySelectorAll("[data-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const messages = {
+      play: "Подключение к игровому миру пока недоступно. Следующий этап — создание первой игровой локации.",
+      character: "Редактор персонажа появится на следующем этапе разработки.",
+      settings: "Настройки пока базовые. Позже здесь появятся звук, графика и управление.",
+      about: "LevGPT — браузерная игра в разработке. Сейчас это ранний интерфейсный прототип."
+    };
+    menuMessage.textContent = messages[button.dataset.action];
+  });
 });
