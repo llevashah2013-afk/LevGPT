@@ -15,21 +15,33 @@
       <span class="status"><i></i> Прототип</span>
     </header>
 
-    <section class="hero">
+    <section class="hero" id="welcomeScreen">
       <p class="eyebrow">БРАУЗЕРНАЯ ИГРА</p>
       <h1>Твой мир.<br><span>Твои правила.</span></h1>
       <p class="intro">Добро пожаловать в LevGPT. Это стартовая версия проекта, которую мы будем постепенно превращать в полноценную онлайн-игру.</p>
       <button class="primary-button" id="startButton" type="button">Начать</button>
-      <p class="hint" id="hint" aria-live="polite">Сейчас доступен только стартовый экран.</p>
+      <p class="hint">Нажми, чтобы открыть главное меню.</p>
     </section>
 
-    <section class="feature-grid" aria-label="Этапы разработки">
+    <section class="game-menu hidden" id="gameMenu">
+      <p class="eyebrow">ГЛАВНОЕ МЕНЮ</p>
+      <h1 class="menu-title">Добро пожаловать<br><span>в LevGPT</span></h1>
+      <div class="menu-buttons">
+        <button class="menu-button menu-main" data-action="play">Играть</button>
+        <button class="menu-button" data-action="character">Персонаж</button>
+        <button class="menu-button" data-action="settings">Настройки</button>
+        <button class="menu-button" data-action="about">Об игре</button>
+      </div>
+      <div class="menu-message" id="menuMessage" aria-live="polite">Выбери действие. Игровой мир пока находится в разработке.</div>
+    </section>
+
+    <section class="feature-grid" id="featureGrid" aria-label="Этапы разработки">
       <article class="feature-card"><span class="feature-icon">01</span><h2>Мир игры</h2><p>Подготовка игрового пространства.</p></article>
       <article class="feature-card"><span class="feature-icon">02</span><h2>Персонаж</h2><p>Создание и настройка игрока.</p></article>
       <article class="feature-card"><span class="feature-icon">03</span><h2>Онлайн</h2><p>Подключение сервера и других игроков.</p></article>
     </section>
 
-    <footer>LevGPT <span>•</span> Разработка продолжается</footer>
+    <footer id="footer">LevGPT <span>•</span> Разработка продолжается</footer>
   </main>
   <script src="js/main.js"></script>
 </body>
